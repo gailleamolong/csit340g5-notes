@@ -6,7 +6,7 @@ function Info({ name }) {
 
   useEffect(() => {
     localStorage.getItem('largeText') === 'true' ? setLargeText(true) : setLargeText(false)
-  }, [])
+  }, [setLargeText])
 
   return (
     <footer className="fixed bottom-7 left-8 z-10 text-[13px] text-[#949494]">

@@ -7,7 +7,7 @@ function NoteCard({ id, title, body, onDelete }) {
   
   useEffect(() => {
     localStorage.getItem('largeText') === 'true' ? setLargeText(true) : setLargeText(false)
-  }, [])
+  }, [setLargeText])
   
   return (
     <div>
