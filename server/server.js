@@ -15,3 +15,8 @@ app.get('/notes', async (req, res) => {
   }
   res.json(data)
 })
+
+app.listen(3000, (error) => {
+  if (error) throw error
+  console.log('Server running at http://localhost:3000')
+})
