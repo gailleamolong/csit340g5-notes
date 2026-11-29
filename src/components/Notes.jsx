@@ -90,8 +90,21 @@ function Notes() {
     }
   }
 
-  const handleDelete = useCallback((id) => {
-    setNotes((previousNotes) => previousNotes.filter((note) => note.id !== id))
+  const handleDelete = useCallback(async (id) => {
+    setError('')
+
+    try {
+      const res = await fetch(API_URL + '/notes/' + id, {
+        method: 'DELETE',
+      })
+      if (!res.ok){
+        throw new Error('The server answered ' + res.status)
+      }
+
+      setNotes((previousNotes) => previousNotes.filter((note) => note.id !== id))
+    } catch (err){
+      setError(err.message)
+    }
   }, [])
   
   function handleSearch(event) {
@@ -144,7 +157,7 @@ function Notes() {
 
         {loading && <p className="text-lg text-[#949494]">Loading notes...</p>}
         {error && <p className="text-lg text-[#b83f45]">{error}</p>}
-        {!loading && !error && filteredNotes.length > 0 && (
+        {!loading && filteredNotes.length > 0 && (
             <ul className="grid grid-cols-3 items-start gap-5">
             {filteredNotes.map((note) => (
                 <li key={note.id} className="relative min-h-32 bg-white px-6 py-5 shadow-[0_2px_4px_0_rgba(0,0,0,0.2),0_25px_50px_0_rgba(0,0,0,0.1)]">
